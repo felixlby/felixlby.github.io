@@ -4,55 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Boyu Li 李伯予</title>
+  <title>Felix · 李伯予</title>
   <style>
     :root {
       color-scheme: light dark;
-      --paper: #fafafa;
-      --ink: #2c2c2c;
-      --secondary: #666;
+      --paper: #f7f4ed;
+      --ink: #302e29;
+      --muted: #625e54;
+      --rule: #b29b79;
     }
-
     @media (prefers-color-scheme: dark) {
       :root {
-        --paper: #161616;
-        --ink: #d8d8d8;
-        --secondary: #8e8e8e;
+        --paper: #201f1c;
+        --ink: #ede8de;
+        --muted: #c0b9ac;
+        --rule: #91816a;
       }
     }
-
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-      line-height: 1.7;
     }
-
     main {
-      box-sizing: border-box;
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 120px 24px 80px;
+      max-width: 40rem;
+      margin-inline: auto;
+      padding: clamp(5rem, 19vh, 12rem) clamp(2rem, 7vw, 5rem) 4rem;
     }
-
     h1 {
-      margin: 0 0 0.4em;
-      font-size: 1.8rem;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-    }
-
-    p {
       margin: 0;
-      color: var(--secondary);
-      font-size: 0.95rem;
+      font-family: "Baskerville", "Iowan Old Style", "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(5rem, 12vw, 9rem);
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+    p {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0 0 0.2rem;
+      color: var(--muted);
+      font: 400 1.125rem/1.6 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+      letter-spacing: 0.2em;
+    }
+    p::before {
+      content: "";
+      width: 2rem;
+      height: 1px;
+      background: var(--rule);
     }
   </style>
 </head>
 <body>
   <main>
-    <h1 lang="en">Boyu Li</h1>
+    <h1 lang="en">Felix</h1>
     <p>李伯予</p>
   </main>
 </body>
