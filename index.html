@@ -4,55 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Felix Boyu Li · 李伯予</title>
+  <title>Felix Boyu Li 李伯予</title>
   <style>
     :root {
       color-scheme: light dark;
       --paper: #e8e2d7;
-      --ink: #302e29;
-      --muted: #625e54;
-      --rule: #b29b79;
+      --ink: #2c2c2c;
+      --secondary: #666;
     }
+
     @media (prefers-color-scheme: dark) {
       :root {
-        --paper: #171614;
-        --ink: #ede8de;
-        --muted: #c0b9ac;
-        --rule: #91816a;
+        --paper: #121212;
+        --ink: #d8d8d8;
+        --secondary: #8e8e8e;
       }
     }
+
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      line-height: 1.7;
     }
+
     main {
-      max-width: 40rem;
-      margin-inline: auto;
-      padding: clamp(5rem, 19vh, 12rem) clamp(2rem, 7vw, 5rem) 4rem;
+      box-sizing: border-box;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
     }
+
     h1 {
-      margin: 0;
-      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      margin: 0 0 0.4em;
+      font-size: 1.8rem;
       font-weight: 400;
-      font-size: clamp(2rem, 9vw, 6.25rem);
-      letter-spacing: -0.045em;
-      line-height: 1;
+      letter-spacing: 0.02em;
     }
+
     p {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin: 1.5rem 0 0 0.2rem;
-      color: var(--muted);
-      font: 400 1.125rem/1.6 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
-      letter-spacing: 0.2em;
-    }
-    p::before {
-      content: "";
-      width: 2rem;
-      height: 1px;
-      background: var(--rule);
+      margin: 0;
+      color: var(--secondary);
+      font-size: 0.95rem;
     }
   </style>
 </head>
