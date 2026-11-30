@@ -138,16 +138,21 @@
       color: var(--muted);
     }
 
-    address {
+    address,
+    .links {
       display: grid;
       justify-items: center;
       gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
       font-size: 0.9rem;
       font-style: normal;
       line-height: 1.55;
     }
 
-    address a {
+    address a,
+    .links a {
       color: #c4c1bb;
       font-weight: 400;
       text-decoration: underline;
@@ -158,12 +163,14 @@
       transition: color 160ms ease, text-decoration-color 160ms ease;
     }
 
-    address a:hover {
+    address a:hover,
+    .links a:hover {
       color: var(--fg);
       text-decoration-color: #7d7974;
     }
 
-    address a:focus-visible {
+    address a:focus-visible,
+    .links a:focus-visible {
       outline: 1px solid var(--rule);
       outline-offset: 4px;
       border-radius: 1px;
@@ -210,7 +217,10 @@
       </section>
 
       <section class="panel" id="astronomy" role="tabpanel" aria-labelledby="tab-astronomy">
-        <p class="empty">Coming soon</p>
+        <h2>Projects</h2>
+        <ul class="links">
+          <li><a href="https://felixlby.github.io/PlanetWeather/">Planet Weather · 星际气象站</a></li>
+        </ul>
       </section>
 
       <section class="panel" id="tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
