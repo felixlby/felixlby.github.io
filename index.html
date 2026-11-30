@@ -109,10 +109,11 @@
     /* 首次定位（字体尚未就位）时不播放滑动动画 */
     nav:not(.is-ready)::after { transition: none; }
 
-    /* 内容区：留出最小高度，切换标签时名字不会上下跳动 */
+    /* 内容区：最小高度要盖住最高的一栏（About ≈ 82px），
+       否则切换标签时整组重心变化，导航栏和名字会上下跳。 */
     .stage {
       width: 100%;
-      min-height: 4rem;
+      min-height: 5.5rem;
       margin-block: 1.75rem auto;
     }
 
@@ -195,6 +196,7 @@
       <nav role="tablist" aria-label="Sections">
         <button type="button" role="tab" id="tab-about" aria-controls="about" aria-selected="false" tabindex="-1" data-section="about">About</button>
         <button type="button" role="tab" id="tab-astronomy" aria-controls="astronomy" aria-selected="true" data-section="astronomy">Astronomy</button>
+        <button type="button" role="tab" id="tab-tools" aria-controls="tools" aria-selected="false" tabindex="-1" data-section="tools">Tools</button>
       </nav>
     </header>
 
@@ -210,6 +212,10 @@
       <section class="panel" id="astronomy" role="tabpanel" aria-labelledby="tab-astronomy">
         <p class="empty">Coming soon</p>
       </section>
+
+      <section class="panel" id="tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+        <p class="empty">Coming soon</p>
+      </section>
     </div>
   </main>
 
@@ -220,8 +226,11 @@
     function alignIndicator(tab) {
       const host = nav.getBoundingClientRect();
       const box = tab.getBoundingClientRect();
-      nav.style.setProperty('--w', box.width + 'px');
-      nav.style.setProperty('--x', (box.left - host.left) + 'px');
+      // 取整到设备像素，避免线落在亚像素上被摊成两行、看起来一粗一细
+      const dpr = window.devicePixelRatio || 1;
+      const snap = (value) => Math.round(value * dpr) / dpr;
+      nav.style.setProperty('--w', snap(box.width) + 'px');
+      nav.style.setProperty('--x', snap(box.left - host.left) + 'px');
     }
 
     function select(tab, { focus = false, record = true } = {}) {
@@ -250,7 +259,10 @@
     }
 
     const wanted = history.state?.section ?? location.hash.replace('#', '');
-    select(tabs.find((tab) => tab.dataset.section === wanted) ?? tabs[tabs.length - 1], { record: false });
+    const initial = tabs.find((tab) => tab.dataset.section === wanted)
+      ?? tabs.find((tab) => tab.dataset.section === 'astronomy')
+      ?? tabs[0];
+    select(initial, { record: false });
 
     requestAnimationFrame(() => nav.classList.add('is-ready'));
 
