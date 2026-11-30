@@ -79,13 +79,18 @@
       nav::after { transition: none; }
     }
 
-    nav a {
+    nav button {
       padding: 0.4rem 0 0.5rem;
       color: #aaa8a5;
-      text-decoration: none;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
     }
 
-    nav a[aria-current], nav a:hover { color: #e8e6e2; }
+    nav button[aria-pressed="true"], nav button:hover { color: #e8e6e2; }
 
     h2 {
       margin: 1.5rem 0 0.4rem;
@@ -115,8 +120,8 @@
       <h1>Felix Boyu Li</h1>
       <p class="chinese-name" lang="zh-CN">李伯予</p>
       <nav aria-label="Sections">
-        <a href="#about">About</a>
-        <a href="#astronomy" aria-current="location">Astronomy</a>
+        <button type="button" aria-controls="about" aria-pressed="false">About</button>
+        <button type="button" aria-controls="astronomy" aria-pressed="true">Astronomy</button>
       </nav>
     </header>
     <section id="about" aria-label="About" hidden>
@@ -130,28 +135,35 @@
   </main>
   <script>
     const nav = document.querySelector('nav');
-    const links = nav.querySelectorAll('a');
+    const buttons = nav.querySelectorAll('button');
 
     function alignIndicator() {
-      const active = nav.querySelector('[aria-current]').getBoundingClientRect();
+      const active = nav.querySelector('[aria-pressed="true"]').getBoundingClientRect();
       const center = active.left - nav.getBoundingClientRect().left + active.width / 2;
       nav.style.setProperty('--active-center', center + 'px');
     }
 
-    function showSection() {
-      const selected = location.hash === '#about' ? '#about' : '#astronomy';
-      for (const link of links) {
-        const active = link.hash === selected;
-        document.querySelector(link.hash).hidden = !active;
-        if (active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
+    function showSection(selected) {
+      for (const button of buttons) {
+        const section = button.getAttribute('aria-controls');
+        const active = section === selected;
+        document.getElementById(section).hidden = !active;
+        button.setAttribute('aria-pressed', String(active));
       }
       alignIndicator();
     }
 
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const section = button.getAttribute('aria-controls');
+        showSection(section);
+        history.replaceState({ ...history.state, section }, '');
+      });
+    }
+
+    const initialSection = history.state?.section ?? location.hash.slice(1);
+    showSection(initialSection === 'about' ? 'about' : 'astronomy');
     new ResizeObserver(alignIndicator).observe(nav);
-    window.addEventListener('hashchange', showSection);
-    showSection();
   </script>
 </body>
 </html>
